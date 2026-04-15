@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mitzfits Thrifts</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  color: white;
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center/cover;
+}
+
+/* overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+header {
+  background: rgba(0,0,0,0.8);
+  padding: 20px;
+  font-size: 30px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.intro {
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+}
+
+/* brand buttons */
+.brands button {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  background: #1e3d59;
+  color: white;
+  font-size: 16px;
+}
+
+.brands button:hover {
+  background: #ff6b35;
+}
+
+/* product cards */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  color: black;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.card button {
+  margin-top: 8px;
+  padding: 8px;
+  background: #1e3d59;
+  color: white;
+  width: 100%;
+}
+
+/* cart */
+.cart {
+  position: fixed;
+  right: 10px;
+  top: 80px;
+  background: white;
+  color: black;
+  padding: 15px;
+  width: 220px;
+  border-radius: 8px;
+}
+
+.cart h3 {
+  margin-top: 0;
+}
+
+.cart-item {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.back-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #ff6b35;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>Mitzfits Thrifts</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+  <div class="intro">
+    <p>Have you ever felt the need to want namebrand clothing but see the ridiculous price and get overwhelmed?</p>
+    <p>We’ve made it easy by bringing brands you love right to you for an affordable price.</p>
+    <p>Simply select the brand you’re interested in.</p>
+    <p>We have a listing of the thrifts we found from your brand!</p>
+  </div>
+
+  <div class="brands">
+    <button onclick="openBrand('Quicksilver')">Quicksilver</button>
+    <button onclick="openBrand('Billabong')">Billabong</button>
+    <button onclick="openBrand('Rip Curl')">Rip Curl</button>
+    <button onclick="openBrand('Volcom')">Volcom</button>
+    <button onclick="openBrand('Fox Racing')">Fox Racing</button>
+    <button onclick="openBrand('Roxy')">Roxy</button>
+    <button onclick="openBrand('Santa Cruz')">Santa Cruz</button>
+    <button onclick="openBrand('Brandy Melville')">Brandy Melville</button>
+    <button onclick="openBrand('Free People')">Free People</button>
+    <button onclick="openBrand('Urban Outfitters')">Urban Outfitters</button>
+  </div>
+</div>
+
+<!-- BRAND PAGE -->
+<div id="brandPage" class="hidden">
+  <h2 id="brandTitle"></h2>
+
+  <div class="products" id="productList">
+    <!-- EMPTY PLACEHOLDER ITEMS -->
+    <!-- You can copy/paste this block to add real clothes -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+      <h4>Vintage Tee</h4>
+      <p>$15</p>
+      <button onclick="addToCart('Vintage Tee', 15)">Add to Cart</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <h4>Surf Hoodie</h4>
+      <p>$25</p>
+      <button onclick="addToCart('Surf Hoodie', 25)">Add to Cart</button>
+    </div>
+  </div>
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+</div>
+
+</div>
+
+<!-- CART -->
+<div class="cart">
+  <h3>🛒 Cart</h3>
+  <div id="cartItems"></div>
+  <p><strong>Total: $<span id="total">0</span></strong></p>
+</div>
+
+<script>
+let cart = [];
+
+function openBrand(brand) {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("brandPage").classList.remove("hidden");
+  document.getElementById("brandTitle").innerText = brand;
+}
+
+function goBack() {
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("brandPage").classList.add("hidden");
+}
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  updateCart();
+}
+
+function updateCart() {
+  let cartDiv = document.getElementById("cartItems");
+  let total = 0;
+  cartDiv.innerHTML = "";
+
+  cart.forEach(item => {
+    total += item.price;
+    cartDiv.innerHTML += `<div class="cart-item">${item.name} - $${item.price}</div>`;
+  });
+
+  document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
